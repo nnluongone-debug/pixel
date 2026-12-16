@@ -15,6 +15,10 @@ FLUTTER_VERSION=$(sed -n 's/.*"flutter": *"\([^"]*\)".*/\1/p' .fvmrc)
 git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$HOME/flutter"
 export PATH="$PATH:$HOME/flutter/bin"
 flutter --disable-analytics >/dev/null 2>&1 || true
+# The iOS project uses CocoaPods (Podfile.lock); Flutter's Swift Package Manager
+# integration would try to add plugin packages to the Xcode project and fails on
+# conflicting firebase-ios-sdk pins between plugins.
+flutter config --no-enable-swift-package-manager
 flutter precache --ios
 flutter pub get
 
