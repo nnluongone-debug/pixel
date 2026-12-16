@@ -27,4 +27,7 @@ flutter build ios --config-only --release --no-codesign --build-number="$CI_BUIL
 
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
 command -v pod >/dev/null 2>&1 || brew install cocoapods
-cd ios && pod install
+cd ios
+# The committed Podfile.lock can lag behind pubspec.lock (e.g. Firebase pods pinned
+# lower than the Flutter plugins now need); re-resolve when the lock no longer fits.
+pod install --repo-update || { rm -f Podfile.lock; pod install --repo-update; }
