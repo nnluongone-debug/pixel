@@ -30,7 +30,7 @@ struct WidgetDay: Codable {
 }
 
 struct WidgetSnapshot: Codable {
-    static let appGroupId = "group.com.nnluong.pixelquest"
+    static let appGroupId = "group.com.duongkhong.pixelquest"
     static let storageKey = "pixelquest_snapshot"
 
     let version: Int
