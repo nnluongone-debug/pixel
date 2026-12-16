@@ -6,6 +6,11 @@ set -eu
 
 cd "$CI_PRIMARY_REPOSITORY_PATH"
 
+# Xcode Cloud only uses versions already in Package.resolved; Flutter adds plugin
+# Swift packages (Firebase etc.) at build time, so allow it to resolve them.
+defaults write com.apple.dt.Xcode IDEPackageOnlyUseVersionsFromResolvedFile -bool NO
+defaults write com.apple.dt.Xcode IDEDisableAutomaticPackageResolution -bool NO
+
 FLUTTER_VERSION=$(sed -n 's/.*"flutter": *"\([^"]*\)".*/\1/p' .fvmrc)
 git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$HOME/flutter"
 export PATH="$PATH:$HOME/flutter/bin"
