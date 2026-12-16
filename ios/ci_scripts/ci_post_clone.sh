@@ -22,11 +22,17 @@ flutter config --no-enable-swift-package-manager
 flutter precache --ios
 flutter pub get
 
+# The committed Podfile.lock pins Firebase pods lower than the Flutter plugins now
+# need, and `flutter build --config-only` runs `pod install` itself, so drop the lock
+# and refresh the specs repo first.
+export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
+command -v pod >/dev/null 2>&1 || brew install cocoapods
+rm -f ios/Podfile.lock
+pod repo update
+
 # Build number comes from Xcode Cloud (auto-incremented); the version name stays in pubspec.yaml.
 flutter build ios --config-only --release --no-codesign --build-number="$CI_BUILD_NUMBER"
 
-export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
-command -v pod >/dev/null 2>&1 || brew install cocoapods
 cd ios
 # The committed Podfile.lock can lag behind pubspec.lock (e.g. Firebase pods pinned
 # lower than the Flutter plugins now need); re-resolve when the lock no longer fits.
