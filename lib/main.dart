@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app_shell.dart';
+import 'app/content_width_frame.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/day_rollover_refresher.dart';
 import 'features/onboarding/onboarding_gate.dart';
@@ -84,6 +85,8 @@ class PixelQuestApp extends ConsumerWidget {
       locale: ref.watch(appLanguageProvider).locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      builder: (context, child) =>
+          ContentWidthFrame(child: child ?? const SizedBox.shrink()),
       home: const OnboardingGate(
         child: DayRolloverRefresher(child: AppShell()),
       ),
