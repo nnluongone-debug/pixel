@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.nnluong.pixelquest</string>
+		<string>group.com.duongkhong.pixelquest</string>
 	</array>
 </dict>
 </plist>

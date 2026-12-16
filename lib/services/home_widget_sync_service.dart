@@ -5,7 +5,7 @@ import 'package:home_widget/home_widget.dart';
 
 /// Shared constants between Flutter and the native widgets (WidgetKit / Glance).
 abstract final class HomeWidgetConfig {
-  static const appGroupId = 'group.com.nnluong.pixelquest';
+  static const appGroupId = 'group.com.duongkhong.pixelquest';
   static const snapshotKey = 'pixelquest_snapshot';
   static const iosWidgetName = 'PixelQuestWidget';
 
