@@ -1,0 +1,21 @@
+#!/bin/sh
+# Xcode Cloud: runs right after the clone, before the build.
+# The build machine has no Flutter, no Pods/ and no ios/Flutter/Generated.xcconfig (not committed),
+# so install the Flutter version pinned in .fvmrc and regenerate those files.
+set -eu
+
+cd "$CI_PRIMARY_REPOSITORY_PATH"
+
+FLUTTER_VERSION=$(sed -n 's/.*"flutter": *"\([^"]*\)".*/\1/p' .fvmrc)
+git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$HOME/flutter"
+export PATH="$PATH:$HOME/flutter/bin"
+flutter --disable-analytics >/dev/null 2>&1 || true
+flutter precache --ios
+flutter pub get
+
+# Build number comes from Xcode Cloud (auto-incremented); the version name stays in pubspec.yaml.
+flutter build ios --config-only --release --no-codesign --build-number="$CI_BUILD_NUMBER"
+
+export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
+command -v pod >/dev/null 2>&1 || brew install cocoapods
+cd ios && pod install
