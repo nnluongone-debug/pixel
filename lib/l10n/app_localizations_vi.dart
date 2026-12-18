@@ -1320,6 +1320,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Xây thói quen từng viên gạch pixel · Miễn phí trên Google Play';
 
   @override
+  String get shareMatrixTaglineIos =>
+      'Xây thói quen từng viên gạch pixel · Miễn phí trên App Store';
+
+  @override
   String shareMatrixText(String link) {
     return 'Mình đang xây thói quen từng viên gạch pixel 🧱 Thử Habit Tracker - Pixel nhé: $link';
   }

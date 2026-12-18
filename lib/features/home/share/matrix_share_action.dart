@@ -29,6 +29,8 @@ abstract final class MatrixShareAction {
         ? null
         : box.localToGlobal(Offset.zero) & box.size;
     final date = DateFormat.yMMMd(context.localeTag).format(DateTime.now());
+    // The poster and link point to the store of the platform it is shared from.
+    final isIos = defaultTargetPlatform == TargetPlatform.iOS;
     try {
       // Capture after the current frame so an in-flight repaint (brick
       // drop) can't trip the "needs paint" check.
@@ -49,7 +51,9 @@ abstract final class MatrixShareAction {
               title: l10n.shareMatrixTitle,
               subtitle: l10n.shareMatrixSubtitle(clearedPercent, date),
               brand: l10n.appTitle,
-              tagline: l10n.shareMatrixTagline,
+              tagline: isIos
+                  ? l10n.shareMatrixTaglineIos
+                  : l10n.shareMatrixTagline,
             ),
           );
         } finally {
@@ -65,7 +69,9 @@ abstract final class MatrixShareAction {
               name: 'pixel-habit-matrix.png',
             ),
           ],
-          text: l10n.shareMatrixText(AppLinks.playStoreShareUrl),
+          text: l10n.shareMatrixText(
+            isIos ? AppLinks.appStoreShareUrl : AppLinks.playStoreShareUrl,
+          ),
           sharePositionOrigin: origin,
         ),
       );

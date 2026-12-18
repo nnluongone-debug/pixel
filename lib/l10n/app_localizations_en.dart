@@ -1356,6 +1356,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Build habits one pixel brick at a time · Free on Google Play';
 
   @override
+  String get shareMatrixTaglineIos =>
+      'Build habits one pixel brick at a time · Free on the App Store';
+
+  @override
   String shareMatrixText(String link) {
     return 'Building my habits one pixel brick at a time 🧱 Try Habit Tracker - Pixel: $link';
   }
