@@ -381,6 +381,7 @@
   "shareMatrixTitle": "MA TRẬN THÓI QUEN CỦA TÔI",
   "shareMatrixSubtitle": "Đã lấp {percent}% · {date}",
   "shareMatrixTagline": "Xây thói quen từng viên gạch pixel · Miễn phí trên Google Play",
+  "shareMatrixTaglineIos": "Xây thói quen từng viên gạch pixel · Miễn phí trên App Store",
   "shareMatrixText": "Mình đang xây thói quen từng viên gạch pixel 🧱 Thử Habit Tracker - Pixel nhé: {link}",
   "shareMatrixError": "Không tạo được ảnh. Vui lòng thử lại.",
   "configUsageStatsTitle": "Chia sẻ thống kê sử dụng ẩn danh",

@@ -2273,6 +2273,12 @@ abstract class AppLocalizations {
   /// **'Build habits one pixel brick at a time · Free on Google Play'**
   String get shareMatrixTagline;
 
+  /// No description provided for @shareMatrixTaglineIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Build habits one pixel brick at a time · Free on the App Store'**
+  String get shareMatrixTaglineIos;
+
   /// No description provided for @shareMatrixText.
   ///
   /// In en, this message translates to:

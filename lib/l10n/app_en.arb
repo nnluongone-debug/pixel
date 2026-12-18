@@ -454,6 +454,7 @@
   "shareMatrixSubtitle": "{percent}% cleared · {date}",
   "@shareMatrixSubtitle": {"placeholders": {"percent": {"type": "int"}, "date": {"type": "String"}}},
   "shareMatrixTagline": "Build habits one pixel brick at a time · Free on Google Play",
+  "shareMatrixTaglineIos": "Build habits one pixel brick at a time · Free on the App Store",
   "shareMatrixText": "Building my habits one pixel brick at a time 🧱 Try Habit Tracker - Pixel: {link}",
   "@shareMatrixText": {"placeholders": {"link": {"type": "String"}}},
   "shareMatrixError": "Couldn't create the image. Please try again.",
